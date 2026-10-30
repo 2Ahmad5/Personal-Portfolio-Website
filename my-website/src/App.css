@@ -237,10 +237,14 @@
   object-position: center bottom;
   filter: none;
   opacity: 0;
-  transform: translateY(1.25rem);
-  animation: about-portrait-in 620ms ease-out 480ms forwards;
+  transform: translate3d(0, 3rem, 0);
+  will-change: opacity, transform;
   -webkit-mask-image: radial-gradient(ellipse 78% 86% at 54% 46%, #000 54%, transparent 100%);
   mask-image: radial-gradient(ellipse 78% 86% at 54% 46%, #000 54%, transparent 100%);
+}
+
+.portrait.is-loaded {
+  animation: about-portrait-in 800ms cubic-bezier(0.22, 1, 0.36, 1) 650ms forwards;
 }
 
 .scroll-cue {
@@ -286,7 +290,7 @@
 @keyframes about-portrait-in {
   to {
     opacity: 0.96;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import './App.css'
-import AhmadPortrait from './assets/Ahmad.png'
+import AhmadPortrait from './assets/Ahmad-optimized.png'
 import ResumePdf from './assets/Resume.pdf'
 import ExperienceShowcase from './components/ExperienceShowcase'
 import ExtrasContent from './components/ExtrasContent'
@@ -10,6 +10,15 @@ import ProjectsShowcase from './components/ProjectsShowcase'
 
 function App() {
   const sceneRef = useRef<HTMLElement>(null)
+  const [isPortraitReady, setIsPortraitReady] = useState(false)
+
+  const handlePortraitLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+    const image = event.currentTarget
+
+    void image.decode()
+      .catch(() => undefined)
+      .then(() => setIsPortraitReady(true))
+  }
 
   useEffect(() => {
     let frame = 0
@@ -135,9 +144,13 @@ function App() {
               <aside className="portrait-panel">
                 <div className="portrait-art">
                   <img
-                    className="portrait"
+                    className={`portrait ${isPortraitReady ? 'is-loaded' : ''}`}
                     src={AhmadPortrait}
                     alt="Ahmad Choudhary"
+                    width="900"
+                    height="1197"
+                    fetchPriority="high"
+                    onLoad={handlePortraitLoad}
                   />
                 </div>
               </aside>
