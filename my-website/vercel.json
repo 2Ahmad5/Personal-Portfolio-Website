@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/journalism",
+      "destination": "/journalism/index.html"
+    },
+    {
+      "source": "/journalism/",
+      "destination": "/journalism/index.html"
+    },
+    {
       "source": "/blog/:path*",
       "destination": "/blog/index.html"
     }

@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ahmad Choudhary</title>
     <script>
-      if (window.location.pathname.endsWith('/blog')) {
+      if (['/blog', '/journalism'].includes(window.location.pathname)) {
         window.location.replace(`${window.location.pathname}/`);
       }
     </script>

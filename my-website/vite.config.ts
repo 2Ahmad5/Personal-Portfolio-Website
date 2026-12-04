@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         blog: 'blog/index.html',
+        journalism: 'journalism/index.html',
       },
     },
   },
